@@ -71,3 +71,10 @@ mjx-container[jax="CHTML"][display="true"] {
   max-width: 100% !important;
   min-width: 0 !important;
 }
+
+/* Review badge (site kit, lesson L12): its colour follows the object's Human verification answer. */
+.ai-badge { display: inline-block; vertical-align: middle; margin-left: 0.5em; padding: 0.2em 0.75em;
+  border-radius: 999px; font-size: 0.42em; font-weight: 600; line-height: 1.35;
+  text-decoration: none !important; white-space: nowrap; }
+.ai-badge:hover, .ai-badge:focus { text-decoration: underline !important; }
+a.ai-badge-yellow, .ai-badge-yellow { background: #f5c518; color: #3b2c00 !important; }

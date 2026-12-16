@@ -122,10 +122,24 @@ def main() -> None:
     # regenerating the JSON alone used to leave explorer/ serving a stale grid.
     js = pathlib.Path(__file__).parent.parent / "explorer" / "grid.js"
     js.write_text("window.__GRID__=" + blob + ";\n")
+    stamp_version(js)
     shape = " x ".join(str(len(lv)) for _, _, _, lv in DIALS)
     print(f"{p}: {shape} = {len(snap)} cells, {p.stat().st_size / 1e6:.2f} MB, "
           f"{time.perf_counter() - t_start:.1f}s")
     print(f"{js}: {js.stat().st_size / 1e6:.2f} MB")
+
+
+def stamp_version(js):
+    """Rewrite the explorer's <script src="grid.js?v=..."> with the first 10 hex digits of
+    grid.js's MD5, so a browser that cached an old grid loads the new one (prop40 lesson)."""
+    import hashlib, re
+    page = js.parent / "index.html"
+    v = hashlib.md5(js.read_bytes()).hexdigest()[:10]
+    html = page.read_text()
+    new, n = re.subn(r'<script src="grid\.js(\?v=[0-9a-f]*)?"></script>',
+                     f'<script src="grid.js?v={v}"></script>', html)
+    assert n == 1, "explorer/index.html must load grid.js exactly once"
+    page.write_text(new)
 
 
 if __name__ == "__main__":

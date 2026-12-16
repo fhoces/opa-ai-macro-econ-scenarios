@@ -1,7 +1,7 @@
 ---
-title: "Economic Scenarios for Transformative AI"
+title: "Economic Scenarios for Transformative AI <a class='ai-badge ai-badge-yellow' href='index.html#how-ai-was-used'>AI generated, partially reviewed</a>"
 subtitle: "An independent reproduction of Korinek, Jones, Sacher, Cotter and McCrory (2026), [The Anthropic Institute Working Paper No. 2026-02](https://www.anthropic.com/institute/econ-scenarios)"
-date: today
+date: 2026-09-25
 format:
   html:
     toc: true

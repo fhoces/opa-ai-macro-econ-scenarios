@@ -125,3 +125,11 @@ def test_grid_js_is_the_exporters_own_serialization(grid):
     twin = ROOT / "slides" / "data" / "grid_app.json"
     if twin.exists():
         assert twin.read_text() == blob
+
+
+def test_explorer_loads_grid_with_its_version():
+    """The explorer's script tag carries grid.js's MD5, so a cached old grid is not served."""
+    import hashlib, re
+    html = (ROOT / "explorer" / "index.html").read_text()
+    m = re.findall(r'<script src="grid\.js\?v=([0-9a-f]+)"></script>', html)
+    assert m == [hashlib.md5(GRID_JS.read_bytes()).hexdigest()[:10]]

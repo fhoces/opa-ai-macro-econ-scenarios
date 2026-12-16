@@ -1,5 +1,7 @@
 # Reimplementation: "Economic Scenarios for Transformative AI"
 
+[![AI generated, not reviewed yet](https://img.shields.io/badge/AI_generated-not_reviewed_yet-red)](https://fhoces.github.io/opa-ai-macro-econ-scenarios/#how-ai-was-used)
+
 <img src="assets/opa/opa-materials.png" align="right" width="130" alt="The materials layer of the Open Policy Analysis stack">
 
 An independent, from-scratch implementation of the model in
@@ -24,7 +26,7 @@ The work is organised in three layers, adapted from the
 3. **Open Materials**: this repository, which stores the `aiscen` model, its test suite,
    and every exported CSV needed to replicate the analysis in full.
 
-Quick check: `python3 -m pytest -q` runs the 129 tests (Python 3.9+, standard library plus
+Quick check: `python3 -m pytest -q` runs the 130 tests (Python 3.9+, standard library plus
 pytest); the full commands are under [Usage](#usage).
 
 [The landing page](https://fhoces.github.io/opa-ai-macro-econ-scenarios/) links to all
@@ -231,7 +233,7 @@ environment and falls back to the `python3` and `pandoc` on your PATH. The expli
 ```sh
 python3 run.py                      # print the Table 3 / 5 / 6 comparisons
 python3 run.py --survey --csv out   # add the survey-median run, write paths and comparison CSVs
-python3 -m pytest -q                # 129 tests: the checks above, the explorer grid, the slop extension, the typed-in prose numbers
+python3 -m pytest -q                # 130 tests: the checks above, the explorer grid, the slop extension, the typed-in prose numbers
 
 # the narrative report: every table and inline estimate, in the paper's own order
 QUARTO_PYTHON=/opt/anaconda3/bin/python3 quarto render repro.qmd
